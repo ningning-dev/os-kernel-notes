@@ -161,10 +161,10 @@ flowchart TD
   M --> N["fd_install() 返回 fd"]
   classDef fast fill:#dafbe1,stroke:#1a7f37,color:#116329
   classDef slow fill:#fff8c5,stroke:#bf8700,color:#7d4e00
-  classDef end fill:#ddf4ff,stroke:#0969da,color:#0550ae
+  classDef terminal fill:#ddf4ff,stroke:#0969da,color:#0550ae
   class G,H fast
   class I,J slow
-  class A,N end
+  class A,N terminal
 ```
 
 几个源码级细节：
