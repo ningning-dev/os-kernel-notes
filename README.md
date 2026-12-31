@@ -1,9 +1,9 @@
 # 操作系统 kernel 平时作业 · Linux 6.6 LTS
 
 <p>
-  <img src="assets/process/badge-concept.svg" alt="进程管理"> 
-  <img src="assets/memory/badge-mechanism.svg" alt="虚拟存储"> 
-  <img src="assets/fs/badge-structure.svg" alt="文件系统">
+  <img src="https://ningning-dev.github.io/os-kernel-notes/assets/process/badge-concept.svg" alt="进程管理"> 
+  <img src="https://ningning-dev.github.io/os-kernel-notes/assets/memory/badge-mechanism.svg" alt="虚拟存储"> 
+  <img src="https://ningning-dev.github.io/os-kernel-notes/assets/fs/badge-structure.svg" alt="文件系统">
 </p>
 
 本仓库包含三篇面向操作系统课程的 kernel 学习笔记，按 2026 年 9 月、10 月、11 月三个主题组织。三篇笔记统一以 **Linux 6.6 LTS（`v6.6` 源码，x86_64 通用配置）** 为基准，采用 GitHub 原生 Markdown 渲染：Mermaid 图示、彩色提示块、仓库内 SVG 徽章与代码截图。

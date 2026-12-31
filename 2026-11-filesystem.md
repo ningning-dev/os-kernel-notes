@@ -1,13 +1,13 @@
-<p align="center"><img src="assets/fs/hero.svg" alt="2026.11 FILE SYSTEMS" width="560"></p>
+<p align="center"><img src="https://ningning-dev.github.io/os-kernel-notes/assets/fs/hero.svg" alt="2026.11 FILE SYSTEMS" width="560"></p>
 
 # 文件系统：从 VFS 路径解析到 ext4 延迟分配与持久化
 
-> **基准假设**：本笔记的页面载体为 GitHub 仓库 Markdown（原生 Mermaid 与仓库内 PNG/SVG），内核以 Linux 6.6 LTS 的 `v6.6` 源码为准，架构取 x86_64 通用配置。
+> **基准假设**：本笔记的页面载体为 GitHub 仓库 Markdown（原生 Mermaid，图片由同仓库 GitHub Pages 托管），内核以 Linux 6.6 LTS 的 `v6.6` 源码为准，架构取 x86_64 通用配置。
 
 > [!IMPORTANT]
 > **一句话主线**：<mark>VFS 用 `super_block`、`inode`、`dentry`、`file` 把“文件”抽象成统一接口；ext4 把这些对象落到磁盘块、inode、extent 和日志上；page cache 让读写先发生在内存中，`writeback` 与 `fsync` 才决定数据何时、以什么顺序到达稳定存储</mark>。
 
-| <img src="assets/fs/badge-concept.svg" alt="概念定义"> | <img src="assets/fs/badge-mechanism.svg" alt="原理机制"> | <img src="assets/fs/badge-source.svg" alt="实现源码"> | <img src="assets/fs/badge-exam.svg" alt="考点问答"> |
+| <img src="https://ningning-dev.github.io/os-kernel-notes/assets/fs/badge-concept.svg" alt="概念定义"> | <img src="https://ningning-dev.github.io/os-kernel-notes/assets/fs/badge-mechanism.svg" alt="原理机制"> | <img src="https://ningning-dev.github.io/os-kernel-notes/assets/fs/badge-source.svg" alt="实现源码"> | <img src="https://ningning-dev.github.io/os-kernel-notes/assets/fs/badge-exam.svg" alt="考点问答"> |
 | :---: | :---: | :---: | :---: |
 | VFS 对象、inode、dentry、page cache | 路径解析、缓冲写、回写、日志 | `fs/namei.c`、`mm/filemap.c`、`fs/ext4/inode.c`、`fs/ext4/fsync.c` | `write` 不落盘、fsync、崩溃一致性 |
 
@@ -24,7 +24,7 @@
 
 ## 1 概念定义：文件系统、VFS 与 ext4
 
-<p><img src="assets/fs/badge-concept.svg" alt="概念定义" height="28"></p>
+<p><img src="https://ningning-dev.github.io/os-kernel-notes/assets/fs/badge-concept.svg" alt="概念定义" height="28"></p>
 
 ### 1.1 文件系统解决什么问题
 
@@ -118,7 +118,7 @@ ext4 常见的数据模式：
 
 ## 2 原理机制：路径、读写、回写、持久化
 
-<p><img src="assets/fs/badge-mechanism.svg" alt="原理机制" height="28"></p>
+<p><img src="https://ningning-dev.github.io/os-kernel-notes/assets/fs/badge-mechanism.svg" alt="原理机制" height="28"></p>
 
 ### 2.1 打开文件：先解析路径，再创建打开上下文
 
@@ -332,7 +332,7 @@ out:
 
 ## 3 核心数据结构与算法
 
-<p><img src="assets/fs/badge-structure.svg" alt="结构算法" height="28"></p>
+<p><img src="https://ningning-dev.github.io/os-kernel-notes/assets/fs/badge-structure.svg" alt="结构算法" height="28"></p>
 
 ### 3.1 VFS 的四个核心对象
 
@@ -487,7 +487,7 @@ struct dentry *walk_component(struct nameidata *nd, struct qstr *name)
 
 ## 4 实现路径与源码要点
 
-<p><img src="assets/fs/badge-source.svg" alt="实现源码" height="28"></p>
+<p><img src="https://ningning-dev.github.io/os-kernel-notes/assets/fs/badge-source.svg" alt="实现源码" height="28"></p>
 
 ### 4.1 源码地图
 
@@ -575,7 +575,7 @@ fsync(fd)
 
 ### 4.6 源码截图
 
-<p align="center"><img src="assets/fs/code-fsync.png" alt="Linux 6.6 ext4 delayed allocation 与 fsync 源码截图" width="960"></p>
+<p align="center"><img src="https://ningning-dev.github.io/os-kernel-notes/assets/fs/code-fsync.png" alt="Linux 6.6 ext4 delayed allocation 与 fsync 源码截图" width="960"></p>
 
 <p align="center"><sub>图 1　Linux 6.6 ext4 延迟分配写入准备与 fsync 顺序（源码节选，注释为教学补充）</sub></p>
 
@@ -583,7 +583,7 @@ fsync(fd)
 
 ## 5 实例与代码走查
 
-<p><img src="assets/fs/badge-example.svg" alt="实例走查" height="28"></p>
+<p><img src="https://ningning-dev.github.io/os-kernel-notes/assets/fs/badge-example.svg" alt="实例走查" height="28"></p>
 
 ### 5.1 一个最小持久化程序
 
@@ -689,7 +689,7 @@ cat /proc/fs/ext4/sdXN/mb_groups  # 部分内核版本提供的 mballoc 统计
 
 ## 6 常见误区与对比
 
-<p><img src="assets/fs/badge-pitfall.svg" alt="误区对比" height="28"></p>
+<p><img src="https://ningning-dev.github.io/os-kernel-notes/assets/fs/badge-pitfall.svg" alt="误区对比" height="28"></p>
 
 | 常见说法 | 为什么不准确 | 正确理解 |
 | :--- | :--- | :--- |
@@ -727,7 +727,7 @@ cat /proc/fs/ext4/sdXN/mb_groups  # 部分内核版本提供的 mballoc 统计
 
 ## 7 可能的考点与问答题
 
-<p><img src="assets/fs/badge-exam.svg" alt="考点问答" height="28"></p>
+<p><img src="https://ningning-dev.github.io/os-kernel-notes/assets/fs/badge-exam.svg" alt="考点问答" height="28"></p>
 
 > [!IMPORTANT]
 > 本章最容易出综合题：**“write 成功但掉电丢数据”**、**“fsync 为什么还要目录 fsync”**、**“ext4 日志能保证什么”**、**“VFS 四个对象如何串起来”**。答题时先写结论，再画路径，最后补边界条件。
@@ -778,7 +778,7 @@ delalloc 是**时间维度**的优化：`write()` 时只把数据放进 page cac
 
 ## 8 小结
 
-<p><img src="assets/fs/badge-concept.svg" alt="概念定义" height="28"></p>
+<p><img src="https://ningning-dev.github.io/os-kernel-notes/assets/fs/badge-concept.svg" alt="概念定义" height="28"></p>
 
 > [!NOTE]
 > **把这一页压缩成一张脑图**：路径解析用 dcache + 文件系统 `lookup` 找到 inode；`open()` 创建 `file` 并绑定 `f_op`；读走 page cache/`a_ops->read_folio`；写进 page cache，ext4 用 delalloc 推迟块分配；回写时 `ext4_writepages` 分配 extent、写数据、通过 JBD2 提交元数据；`fsync` 用“数据回写 + 日志提交 + 设备 flush”给出持久化边界；新文件的名字还需父目录同步。

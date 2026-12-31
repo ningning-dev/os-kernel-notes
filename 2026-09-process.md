@@ -1,13 +1,13 @@
-<p align="center"><img src="assets/process/hero.svg" alt="2026.09 PROCESS MANAGEMENT" width="560"></p>
+<p align="center"><img src="https://ningning-dev.github.io/os-kernel-notes/assets/process/hero.svg" alt="2026.09 PROCESS MANAGEMENT" width="560"></p>
 
 # 进程管理：从 task_struct 生命周期到 EEVDF 调度与上下文切换
 
-> **基准假设**：本笔记的页面载体为 GitHub 仓库 Markdown（原生 Mermaid 与仓库内 PNG/SVG），内核以 Linux 6.6 LTS 的 `v6.6` 源码为准，架构取 x86_64 通用配置。
+> **基准假设**：本笔记的页面载体为 GitHub 仓库 Markdown（原生 Mermaid，图片由同仓库 GitHub Pages 托管），内核以 Linux 6.6 LTS 的 `v6.6` 源码为准，架构取 x86_64 通用配置。
 
 > [!IMPORTANT]
 > **一句话主线**：<mark>Linux 的“进程”和“线程”在内核里都落在一个 `task_struct` 上</mark>；差别不在名字，而在 `clone()` 传入的共享标志。进程管理要回答三个问题：**任务怎样被创建和消亡（fork / exec / wait）、谁获得 CPU（调度类与 EEVDF）、CPU 怎样换手（上下文切换）**。
 
-| <img src="assets/process/badge-concept.svg" alt="概念定义"> | <img src="assets/process/badge-mechanism.svg" alt="原理机制"> | <img src="assets/process/badge-source.svg" alt="实现源码"> | <img src="assets/process/badge-exam.svg" alt="考点问答"> |
+| <img src="https://ningning-dev.github.io/os-kernel-notes/assets/process/badge-concept.svg" alt="概念定义"> | <img src="https://ningning-dev.github.io/os-kernel-notes/assets/process/badge-mechanism.svg" alt="原理机制"> | <img src="https://ningning-dev.github.io/os-kernel-notes/assets/process/badge-source.svg" alt="实现源码"> | <img src="https://ningning-dev.github.io/os-kernel-notes/assets/process/badge-exam.svg" alt="考点问答"> |
 | :---: | :---: | :---: | :---: |
 | `task_struct` 是 Linux 的进程/线程控制块 | 创建靠复制，切换靠调度 | `kernel/fork.c`、`kernel/sched/fair.c`、`kernel/sched/core.c` | 生命周期、EEVDF 选任务、切换步骤 |
 
@@ -24,7 +24,7 @@
 
 ## 1 概念定义：进程、线程与任务
 
-<p><img src="assets/process/badge-concept.svg" alt="概念定义" height="28"></p>
+<p><img src="https://ningning-dev.github.io/os-kernel-notes/assets/process/badge-concept.svg" alt="概念定义" height="28"></p>
 
 ### 1.1 进程与线程：资源边界和执行流
 
@@ -88,7 +88,7 @@ if ((clone_flags & CLONE_SIGHAND) && !(clone_flags & CLONE_VM))
 
 ## 2 原理机制：创建、调度、切换
 
-<p><img src="assets/process/badge-mechanism.svg" alt="原理机制" height="28"></p>
+<p><img src="https://ningning-dev.github.io/os-kernel-notes/assets/process/badge-mechanism.svg" alt="原理机制" height="28"></p>
 
 ### 2.1 生命周期：就绪、运行、睡眠与僵尸
 
@@ -328,7 +328,7 @@ return finish_task_switch(prev);
 
 ## 3 核心数据结构与算法
 
-<p><img src="assets/process/badge-structure.svg" alt="结构算法" height="28"></p>
+<p><img src="https://ningning-dev.github.io/os-kernel-notes/assets/process/badge-structure.svg" alt="结构算法" height="28"></p>
 
 ### 3.1 任务对象与调度对象
 
@@ -438,7 +438,7 @@ TLB 与缓存的影响是“间接成本”：换了地址空间后，旧地址�
 
 ## 4 实现路径与源码要点
 
-<p><img src="assets/process/badge-source.svg" alt="实现源码" height="28"></p>
+<p><img src="https://ningning-dev.github.io/os-kernel-notes/assets/process/badge-source.svg" alt="实现源码" height="28"></p>
 
 ### 4.1 源码地图
 
@@ -524,7 +524,7 @@ __switch_to_asm:
 
 ### 4.5 源码截图
 
-<p align="center"><img src="assets/process/code-sched.png" alt="Linux 6.6 sched_entity 与 EEVDF 计费源码截图" width="920"></p>
+<p align="center"><img src="https://ningning-dev.github.io/os-kernel-notes/assets/process/code-sched.png" alt="Linux 6.6 sched_entity 与 EEVDF 计费源码截图" width="920"></p>
 
 <p align="center"><sub>图 1　Linux 6.6 调度实体与 EEVDF 计费逻辑（源码节选，注释为教学补充）</sub></p>
 
@@ -535,7 +535,7 @@ __switch_to_asm:
 
 ## 5 实例与代码走查
 
-<p><img src="assets/process/badge-example.svg" alt="实例走查" height="28"></p>
+<p><img src="https://ningning-dev.github.io/os-kernel-notes/assets/process/badge-example.svg" alt="实例走查" height="28"></p>
 
 ### 5.1 用户态实例：fork → exec → wait
 
@@ -624,7 +624,7 @@ B: Δvruntime = 12 ms × 1024 / 335  ≈ 36.7 ms
 
 ## 6 常见误区与对比
 
-<p><img src="assets/process/badge-pitfall.svg" alt="误区对比" height="28"></p>
+<p><img src="https://ningning-dev.github.io/os-kernel-notes/assets/process/badge-pitfall.svg" alt="误区对比" height="28"></p>
 
 | 常见说法 | 为什么不准确 | 正确理解 |
 | :--- | :--- | :--- |
@@ -651,7 +651,7 @@ B: Δvruntime = 12 ms × 1024 / 335  ≈ 36.7 ms
 
 ## 7 可能的考点与问答题
 
-<p><img src="assets/process/badge-exam.svg" alt="考点问答" height="28"></p>
+<p><img src="https://ningning-dev.github.io/os-kernel-notes/assets/process/badge-exam.svg" alt="考点问答" height="28"></p>
 
 > [!IMPORTANT]
 > 下面是“能拿分”的答题骨架，不是死记答案。每题先给结论，再补路径/条件，最后用一句“为什么这样设计”收尾。
@@ -690,7 +690,7 @@ B: Δvruntime = 12 ms × 1024 / 335  ≈ 36.7 ms
 
 ## 8 小结
 
-<p><img src="assets/process/badge-concept.svg" alt="概念定义" height="28"></p>
+<p><img src="https://ningning-dev.github.io/os-kernel-notes/assets/process/badge-concept.svg" alt="概念定义" height="28"></p>
 
 > [!NOTE]
 > **把这一页压缩成一张脑图**：`task_struct` 是“任务身份证 + 调度资料 + 资源指针”；`fork` 复制/共享资源并让子任务从 `ret_from_fork_asm`/`ret_from_fork` 返回；`exec` 换掉地址空间但不换 PID；`wait` 负责回收；`fair_sched_class` 用 CFS 框架和 EEVDF 选择任务；`context_switch` 用 `switch_mm` + `switch_to` 完成换手。
